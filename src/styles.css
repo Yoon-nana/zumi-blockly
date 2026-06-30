@@ -1,0 +1,263 @@
+:root {
+  --bg: #f6f3ec;
+  --panel: #fffaf0;
+  --ink: #221b15;
+  --muted: #6d6258;
+  --line: #e5dccb;
+  --accent: #ff7a45;
+  --accent-dark: #d95a29;
+  --code: #161a22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #fff2c7, transparent 32rem), var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 0.15rem;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+h2 {
+  font-size: 1.05rem;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.72rem 1rem;
+  background: var(--accent);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(255, 122, 69, 0.25);
+}
+
+button.ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.header-actions,
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(420px, 1fr) 360px;
+  gap: 1rem;
+  height: calc(100vh - 84px);
+  padding: 1rem;
+}
+
+.lesson-panel,
+.workspace-panel,
+.code-panel {
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 250, 240, 0.86);
+  box-shadow: 0 18px 60px rgba(71, 48, 26, 0.08);
+}
+
+.lesson-panel,
+.code-panel {
+  padding: 1rem;
+  overflow: auto;
+}
+
+.lesson-panel p,
+.hint {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 800;
+}
+
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.75rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.mission-card {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.tag {
+  display: inline-flex;
+  margin-bottom: 0.45rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+  background: #ffe0d2;
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mission-card ul {
+  padding-left: 1.15rem;
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.workspace-panel {
+  overflow: hidden;
+}
+
+#blocklyDiv {
+  width: 100%;
+  height: 100%;
+}
+
+.code-header {
+  justify-content: space-between;
+}
+
+pre {
+  min-height: 28vh;
+  max-height: 36vh;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 18px;
+  background: var(--code);
+  color: #eff7ff;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+code {
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.sim-panel {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.sim-panel h2 {
+  margin-bottom: 0;
+}
+
+#simCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.85rem;
+  border: 1px solid #d8e1ea;
+  border-radius: 16px;
+  background:
+    linear-gradient(#edf1f4 1px, transparent 1px),
+    linear-gradient(90deg, #edf1f4 1px, transparent 1px),
+    #fbfdff;
+  background-size: 20px 20px;
+}
+
+.sim-status {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: minmax(460px, 1fr) 360px;
+  }
+
+  .code-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-header,
+  .layout {
+    display: block;
+  }
+
+  .header-actions {
+    margin-top: 1rem;
+  }
+
+  .layout {
+    height: auto;
+  }
+
+  .lesson-panel,
+  .workspace-panel,
+  .code-panel {
+    margin-bottom: 1rem;
+  }
+
+  .workspace-panel {
+    height: 560px;
+  }
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZUMI Blockly Trainer</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+    <script src="https://unpkg.com/blockly/python_compressed.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">ZUMI Style Blockly</p>
+        <h1>주미 블록 조립기</h1>
+      </div>
+      <div class="header-actions">
+        <button id="runSimBtn" type="button">▶ 시뮬레이션 실행</button>
+        <button id="runDemoBtn" type="button" class="ghost">사각형 예제</button>
+        <button id="clearBtn" type="button" class="ghost">초기화</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="lesson-panel">
+        <h2>레슨 모드</h2>
+        <p>
+          수업을 고르면 필요한 블록 위주로 미션이 바뀝니다. 지금은 실제 주미 실행 대신
+          Python 스타일 코드를 생성하고, 위에서 본 자동차 시뮬레이션으로 움직임을 확인합니다.
+        </p>
+        <label for="lessonSelect">오늘 할 레슨</label>
+        <select id="lessonSelect"></select>
+
+        <section class="mission-card">
+          <p class="tag" id="lessonTag">Lesson</p>
+          <h3 id="missionTitle">미션</h3>
+          <p id="missionBody"></p>
+          <ul id="missionChecks"></ul>
+        </section>
+      </aside>
+
+      <section class="workspace-panel">
+        <div id="blocklyDiv" aria-label="Blockly workspace"></div>
+      </section>
+
+      <aside class="code-panel">
+        <div class="code-header">
+          <h2>생성 코드</h2>
+          <button id="copyBtn" type="button" class="ghost">복사</button>
+        </div>
+        <pre><code id="codeOutput"></code></pre>
+
+        <section class="sim-panel">
+          <div class="code-header">
+            <h2>미니 주행 시뮬레이터</h2>
+            <button id="resetSimBtn" type="button" class="ghost">리셋</button>
+          </div>
+          <canvas id="simCanvas" width="320" height="260" aria-label="ZUMI top-view simulator"></canvas>
+          <div class="sim-status">
+            <span id="simScreen">screen: -</span>
+            <span id="simInfo">x: 0, y: 0, angle: 0°</span>
+          </div>
+        </section>
+
+        <p class="hint">
+          이 코드는 학습/설명용입니다. 실제 ZUMI 실행 API 이름은 환경에 맞춰 나중에 연결하면 됩니다.
+        </p>
+      </aside>
+    </main>
+
+    <xml id="toolbox" style="display: none">
+      <sep></sep>
+      <label text="Zumi blocks"></label>
+      <category name="🚗 Driving" colour="#55b98d">
+        <block type="zumi_forward"></block>
+        <block type="zumi_reverse"></block>
+        <block type="zumi_turn"></block>
+        <block type="zumi_uturn"></block>
+        <block type="zumi_parallel_park"></block>
+        <block type="zumi_stop"></block>
+        <block type="zumi_calibrate_gyro"></block>
+      </category>
+      <category name="🔷 Shapes" colour="#5298dc">
+        <block type="zumi_shape_turn"></block>
+        <block type="zumi_figure_eight"></block>
+        <block type="zumi_j_turn"></block>
+      </category>
+      <category name="▭ Screen" colour="#9bd5e8">
+        <block type="zumi_draw_text"></block>
+        <block type="zumi_eye_expression"></block>
+        <block type="zumi_sad_eyes"></block>
+        <block type="zumi_closed_eyes"></block>
+        <block type="zumi_sleepy_eyes"></block>
+        <block type="zumi_happy_eyes"></block>
+        <block type="zumi_glimmer_eyes"></block>
+        <block type="zumi_blinking_eyes"></block>
+        <block type="zumi_angry_eyes"></block>
+        <block type="zumi_open_eyes"></block>
+      </category>
+      <category name="🔊 Sounds" colour="#d94aa2">
+        <block type="zumi_play_note"></block>
+        <block type="zumi_play_sound"></block>
+        <block type="zumi_sound_effect"></block>
+      </category>
+      <category name="📡 Sensors" colour="#ee9938">
+        <block type="zumi_ir_read"></block>
+        <block type="zumi_gyro_angle"></block>
+        <block type="zumi_reset_gyro"></block>
+        <block type="zumi_battery_voltage"></block>
+        <block type="zumi_battery_percentage"></block>
+      </category>
+      <category name="📷 Camera" colour="#cf4b46">
+        <block type="zumi_import_camera"></block>
+        <block type="zumi_start_camera"></block>
+        <block type="zumi_close_camera"></block>
+        <block type="zumi_take_photo"></block>
+        <block type="zumi_show_image"></block>
+        <block type="zumi_qr_message"></block>
+        <block type="zumi_find_stop_sign"></block>
+        <block type="zumi_find_face"></block>
+      </category>
+      <category name="🧠 AI" colour="#5ccfc2">
+        <block type="zumi_train_knn"></block>
+        <block type="zumi_get_model"></block>
+        <block type="zumi_predict_from_frame"></block>
+        <block type="zumi_predict_color"></block>
+      </category>
+      <category name="💡 Lights" colour="#8a60d1">
+        <block type="zumi_led"></block>
+        <block type="zumi_light"></block>
+        <block type="zumi_lights_off"></block>
+      </category>
+      <sep></sep>
+      <label text="Programing blocks"></label>
+      <category name="⌨️ Input/Output" colour="#b7b7b7">
+        <block type="zumi_print">
+          <value name="VALUE">
+            <shadow type="text">
+              <field name="TEXT">message</field>
+            </shadow>
+          </value>
+        </block>
+        <block type="text_print"></block>
+        <block type="zumi_console"></block>
+        <block type="text_prompt_ext">
+          <value name="TEXT">
+            <shadow type="text">
+              <field name="TEXT">message</field>
+            </shadow>
+          </value>
+        </block>
+      </category>
+      <category name="↔️ Logic" colour="#9da0dc">
+        <block type="controls_if"></block>
+        <block type="logic_compare"></block>
+        <block type="logic_operation"></block>
+        <block type="logic_negate"></block>
+        <block type="logic_boolean"></block>
+      </category>
+      <category name="🔁 Loops" colour="#f4c16f">
+        <block type="controls_repeat_ext">
+          <value name="TIMES">
+            <shadow type="math_number">
+              <field name="NUM">10</field>
+            </shadow>
+          </value>
+        </block>
+        <block type="controls_whileUntil"></block>
+        <block type="controls_for"></block>
+        <block type="controls_forEach"></block>
+        <block type="controls_flow_statements"></block>
+      </category>
+      <category name="🕒 Timing" colour="#aaaaaa">
+        <block type="zumi_wait"></block>
+      </category>
+      <category name="➕ Math" colour="#8f96ad">
+        <block type="math_number"></block>
+        <block type="math_arithmetic"></block>
+        <block type="math_single"></block>
+        <block type="math_trig"></block>
+        <block type="math_constant"></block>
+        <block type="math_number_property"></block>
+        <block type="math_round"></block>
+        <block type="math_modulo"></block>
+      </category>
+      <category name="🔤 Text" colour="#607d8b">
+        <block type="text"></block>
+        <block type="text_join"></block>
+        <block type="text_length"></block>
+      </category>
+      <category name="ⓧ Variables" colour="#d98b91" custom="VARIABLE"></category>
+      <category name="ƒ Functions" colour="#d267b8" custom="PROCEDURE"></category>
+    </xml>
+
+    <script src="./src/lessons.js"></script>
+    <script src="./src/blocks/driving.js"></script>
+    <script src="./src/blocks/shapes.js"></script>
+    <script src="./src/blocks/display.js"></script>
+    <script src="./src/blocks/sensors.js"></script>
+    <script src="./src/blocks/camera.js"></script>
+    <script src="./src/blocks/ai.js"></script>
+    <script src="./src/blocks/lights.js"></script>
+    <script src="./src/blocks/io.js"></script>
+    <script src="./src/generators/python.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
